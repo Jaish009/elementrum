@@ -1,6 +1,14 @@
+import { motion } from 'framer-motion';
+
 export default function About() {
   return (
-    <section className="about reveal">
+    <motion.section 
+      initial={{ opacity: 0, y: 50 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-100px" }}
+      transition={{ duration: 0.8 }}
+      className="about"
+    >
       <div className="pink-blob"></div>
       <div className="about-card">
         <div className="about-text">
@@ -15,6 +23,6 @@ export default function About() {
           <div className="red-rect"></div>
         </div>
       </div>
-    </section>
+    </motion.section>
   );
 }

@@ -1,6 +1,14 @@
+import { motion } from 'framer-motion';
+
 export default function Progress() {
   return (
-    <section className="progress-section reveal">
+    <motion.section 
+      initial={{ opacity: 0, y: 50 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-100px" }}
+      transition={{ duration: 0.8 }}
+      className="progress-section"
+    >
       <div className="progress-img-wrap">
         <div className="pink-triangle"></div>
         <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=500&h=500&fit=crop" alt="progress"/>
@@ -15,6 +23,6 @@ export default function Progress() {
       <svg style={{position:'absolute', right:0, top:0, pointerEvents:'none', overflow:'visible'}} width="300" height="300" viewBox="0 0 300 300">
         <path d="M280 20 C200 80, 100 100, 20 280" stroke="#f5a0a0" strokeWidth="2.5" fill="none"/>
       </svg>
-    </section>
+    </motion.section>
   );
 }
